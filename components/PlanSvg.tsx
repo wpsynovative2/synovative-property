@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import type { Home } from "@/data/inventory";
 import { EDGE_X, EDGE_Y, plans, type Pt } from "@/data/plans";
 import { boxes } from "@/lib/furniture";
@@ -76,13 +76,22 @@ export function PlanSvg({ home, view, heading, active, onRoom, onView, detail = 
 }
 
 const SLAB = [[30, 22.5], [35, 17.5]];
-/** the whole floor, with the chosen home in gold */
-export function KeyPlan({ homes, chosen, onPick, className = "", labels = false, heading, at }: { homes: Home[]; chosen?: string; onPick?: (h: Home) => void; className?: string; labels?: boolean; heading?: number; at?: Pt }) {
+/** where a home's name sits on the key plan, in plan metres */
+export const homeMid = (h: Home): Pt => { const p = plans[h.plan]; return put(p.id === "corner" ? [27, 11.4] : [(p.box[0] + p.box[2]) / 2, 16.6], h.place); };
+/** compass bearing from the middle of the floor to a home */
+export const bearingOf = (h: Home) => { const [x, y] = homeMid(h); return ((Math.atan2(x, y) * 180) / Math.PI + 360) % 360; };
+
+/**
+ * The whole floor, with the chosen home in gold. With `at` and `heading` it shows where you look from:
+ * a short gold cone, or with `reach` a long see-through one cut to the floor's outline, as wide as `spread` on each side.
+ */
+export function KeyPlan({ homes, chosen, onPick, className = "", labels = false, heading, at, reach, spread = 34 }: { homes: Home[]; chosen?: string; onPick?: (h: Home) => void; className?: string; labels?: boolean; heading?: number; at?: Pt; reach?: number; spread?: number }) {
+  const clip = "cone" + useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
     <svg className={className} viewBox="-37 -24.5 74 49" role="img" aria-label="Key plan of the floor">
       <rect x="-35" y="-22.5" width="70" height="45" rx={SLAB[0][1] - SLAB[1][1]} fill="var(--raise)" />
       {homes.map((h) => {
-        const on = h.id === chosen, p = plans[h.plan], c = put(p.id === "corner" ? [27, 11.4] : [(p.box[0] + p.box[2]) / 2, 16.6], h.place);
+        const on = h.id === chosen, p = plans[h.plan], c = homeMid(h);
         const fill = on ? "#d6ae82" : h.status === "available" ? "#7d8a55" : h.status === "hold" ? "#d8c08c" : "#b9aea6";
         return (
           <g key={h.id} onClick={onPick ? () => onPick(h) : undefined} style={{ cursor: onPick ? "pointer" : undefined }}>
@@ -92,7 +101,14 @@ export function KeyPlan({ homes, chosen, onPick, className = "", labels = false,
         );
       })}
       <rect x="-17" y="-11" width="34" height="22" rx="3" fill="var(--panel)" /><text x="0" y="1.2" textAnchor="middle" fontSize="3" fill="var(--soft)">Lifts</text>
-      {at && heading !== undefined && <><path d={cone(at, heading, 12)} fill="#d6ae82" fillOpacity="0.8" /><circle cx={at[0]} cy={-at[1]} r="1.5" fill="var(--fg)" /></>}
+      {at && heading !== undefined && !reach && <><path d={cone(at, heading, 12, spread)} fill="#d6ae82" fillOpacity="0.8" /><circle cx={at[0]} cy={-at[1]} r="1.5" fill="var(--fg)" /></>}
+      {at && heading !== undefined && reach && (
+        <g pointerEvents="none">
+          <clipPath id={clip}><rect x="-35" y="-22.5" width="70" height="45" rx={SLAB[0][1] - SLAB[1][1]} /></clipPath>
+          <path d={cone(at, heading, reach, spread)} fill="#c9995f" fillOpacity="0.5" stroke="#a4733f" strokeWidth="0.45" strokeLinejoin="round" clipPath={`url(#${clip})`} style={{ transition: "d 0.15s linear" }} />
+          <circle cx={at[0]} cy={-at[1]} r="2.4" fill="#d6ae82" stroke="var(--fg)" strokeWidth="0.9" />
+        </g>
+      )}
     </svg>
   );
 }
