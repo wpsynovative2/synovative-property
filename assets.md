@@ -13,11 +13,30 @@ Every file in `public/assets`, where it came from and what it cost. Generated pi
 
 ## Logo
 
-The app shows a placeholder mark with the name set in type. A new logo was drawn on 2026-12-21 and then taken out again with the redesign it belonged to; its files are in `redesign-copy-2026-12-21.zip` next to the project folder. It started from three Magnific sketches: [stacked floors](https://www.magnific.com/app/creation/YM9DZR6WeC), [two corners](https://www.magnific.com/app/creation/w4K9LsA7EI), [split tower](https://www.magnific.com/app/creation/u5BKhafQLD) (375 credits each).
+Two towers side by side, deep teal and brass, whose gap draws an S. Made on 2026-12-22 with Magnific (Recraft v4 Pro Vector, 375 credits each):
+
+- [Two towers forming an S](https://www.magnific.com/app/creation/4RLplnR9Aa), the one in use
+- [Tower with a sun arc](https://www.magnific.com/app/creation/vQDgpDGa47), not used: it read as a dome
+- [Tower badge with a sun](https://www.magnific.com/app/creation/YM9f6XFWeC), not used
+
+Only the two tower shapes were kept from the vector. The name is set as outlines in Plus Jakarta Sans (Synovative bold, Property medium) by `tools/make-logo.py`.
+
+| File | Use |
+| --- | --- |
+| `public/assets/logo/mark.svg`, `mark-white.svg` | The symbol alone, for light and dark backgrounds |
+| `public/assets/logo/logo.svg`, `logo-white.svg` | Symbol and name |
+| `public/assets/logo/icon.svg`, `app/icon.svg` | App icon: the symbol on a white rounded square |
+| `app/apple-icon.png`, `app/favicon.ico`, `public/icon-192.png`, `public/icon-512.png` | The same icon as pictures |
+
+In the app it appears in the header (white at night), on the start screen and on the Project screen. It is a demonstration logo and has not been checked against registered trademarks. The earlier logo from the rejected redesign is still in `redesign-copy-2026-12-21.zip` next to the project folder.
+
+## Font
+
+Plus Jakarta Sans for all text, free for commercial use under the SIL Open Font License. It is served from the app itself and set in `app/layout.tsx`.
 
 ## Generated with Magnific
 
-Model: Nano Banana 3 (`imagen-nano-banana-3`). Total: 7,840 credits for 64 pictures, plus 1,125 credits for three logo sketches made with Recraft v4 Pro Vector.
+Model: Nano Banana 3 (`imagen-nano-banana-3`). Total: 7,840 credits for 64 pictures, plus 2,250 credits for six logo sketches made with Recraft v4 Pro Vector (three for the rejected redesign, three for the logo in use).
 
 ### Rooms, shared spaces and 360° photos (1,475)
 
@@ -117,7 +136,7 @@ If a plan or its furniture changes, the photos of that home must be made again.
 
 | What | Where |
 | --- | --- |
-| Logo and app icon | The name is set in type; the icon is the outline of the tower seen from above (`app/icon.svg`, `app/apple-icon.png`, `public/icon-*.png`) |
+| Logo and app icon | A demonstration logo made for this app (see Logo); swap in the client's official files in `public/assets/logo`, `components/ui/Icon.tsx` and the app icons |
 | Developer profile, RERA number and QR code, sales contact | `data/project.ts` |
 | Floor plans, areas and dimensions | `data/plans.ts`, drawn for the demonstration, not approved plans |
 | Availability | `data/inventory.ts`, sample data |

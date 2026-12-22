@@ -1,15 +1,16 @@
 "use client";
 import { project } from "@/data/project";
 import { go, useRoute, type Section } from "@/lib/route";
+import { isDark } from "@/lib/light";
 import { useApp } from "@/lib/store";
-import { Icon, Mark } from "./Icon";
+import { Icon, Logo } from "./Icon";
 import { SunButton, SunDial } from "./SunDial";
 
 const items: [Section, string][] = [["residences", "Residences"], ["amenities", "Amenities"], ["views", "Views"], ["location", "Location"], ["gallery", "Gallery"], ["project", "Project"]];
 const full = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.().catch(() => {}); };
 
 export function Chrome() {
-  const route = useRoute(), saved = useApp((s) => s.shortlist.length);
+  const route = useRoute(), saved = useApp((s) => s.shortlist.length), dark = useApp((s) => isDark(s.hour));
   const deep = route.section === "residences" && !!route.floor;
   const photo = route.section === "gallery" || (route.section === "amenities" && !!route.item);
   const sheet = route.section === "project" || route.section === "shortlist";
@@ -17,7 +18,7 @@ export function Chrome() {
   return (
     <>
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between p-[var(--gap)] [&>*]:pointer-events-auto">
-        <button className="panel flex min-h-14 items-center gap-3 px-5 max-sm:min-h-[50px] max-sm:gap-2 max-sm:px-3.5 max-sm:text-[15px] font-semibold" onClick={() => go("/")} aria-label={`${project.name}, home`}><Mark />{project.name}</button>
+        <button className="panel flex min-h-14 items-center px-4 max-sm:min-h-[50px] max-sm:px-3" onClick={() => go("/")} aria-label={`${project.name}, home`}><span className="max-sm:hidden"><Logo name={project.name} size={36} light={dark} /></span><span className="sm:hidden"><Logo name={project.name} size={30} light={dark} /></span></button>
         <div className="flex items-start gap-3">
           <button className="round relative" onClick={() => go("/shortlist")} aria-label={`Shortlist, ${saved} saved`}>
             <Icon name="heart" fill={saved > 0} />

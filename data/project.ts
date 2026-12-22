@@ -8,11 +8,13 @@ export const project = {
   facts: [
     ["Storeys", "34"],
     ["Homes", ""], // filled from the inventory
-    ["Bedrooms", "2, 3 and 4 BHK"],
+    ["Bedrooms", "2–4 BHK"],
     ["Height", "168 m"],
     ["Ceiling height", "3.7 m"],
     ["Lifts", "6"],
   ] as [string, string][],
+  /** the Project screen */
+  page: { title: "One tower, open on every side", image: "/assets/images/tower-day.webp" },
   about: [
     "Synovative Property is a single residential tower with a rounded glass corner on every side, so each home gets light from the full height of the room.",
     "Two club floors sit directly above the arrival lobby, homes run from level 3 to level 33, and the top level is shared: a pool, a spa and a garden with a running track.",

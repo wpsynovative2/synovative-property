@@ -7,7 +7,7 @@ export function Start({ onBegin }: { onBegin: () => void }) {
   const ready = useApp((s) => s.ready);
   return (
     <button className="start-veil absolute inset-0 z-30 flex cursor-pointer flex-col justify-between p-[clamp(24px,5vw,84px)] text-ink disabled:cursor-progress" onClick={onBegin} disabled={!ready}>
-      <Mark size={68} />
+      <Mark size={84} />
       <span className="block portrait:mt-auto portrait:mb-9">
         <span className="hero block max-w-[9ch]">{project.name}</span>
         <span className="mt-6 block text-[clamp(18px,1.5vw,28px)]">{project.place}</span>

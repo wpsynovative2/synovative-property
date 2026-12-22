@@ -25,6 +25,10 @@
   --bar: 76px;
   --lift: clamp(92px, 5.4vw, 150px);
 }
+/* a light part inside the night scene, such as the Project page */
+[data-dark="false"] {
+  --fg: #10262e; --soft: #43585f; --line: rgb(16 38 46 / 0.16); --panel: rgb(238 243 244 / 0.93); --sheet: rgb(244 247 247 / 0.985); --raise: rgb(16 38 46 / 0.07); --press: rgb(16 38 46 / 0.13);
+}
 [data-dark="true"] {
   --fg: #eaf1f2;
   --soft: #a9bcc2;
