@@ -2,12 +2,13 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
-import { Suspense, useCallback, useEffect, useRef } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef } from "react";
 import { ACESFilmicToneMapping, NoToneMapping, PCFShadowMap } from "three";
 import { useRoute } from "@/lib/route";
 import { isDark } from "@/lib/light";
 import { useApp } from "@/lib/store";
 import { City } from "./City";
+import { cleanPass } from "./clean";
 import { FloorPlate } from "./FloorPlate";
 import { preload } from "./homeLook";
 import { Lighting } from "./Lighting";
@@ -22,11 +23,14 @@ if (process.env.NODE_ENV !== "production") void import("./dev");
 function Quality() {
   const quality = useApp((s) => s.quality), hour = useApp((s) => s.hour);
   const { gl } = useThree();
+  const clean = useMemo(() => cleanPass(), []);
+  useEffect(() => () => clean.dispose(), [clean]);
   useEffect(() => { gl.toneMapping = quality ? NoToneMapping : ACESFilmicToneMapping; }, [quality, gl]);
   if (!quality) return null;
   return (
     <EffectComposer multisampling={quality > 1 ? 4 : 2}>
       {quality > 1 ? <N8AO halfRes aoRadius={9} distanceFalloff={1} intensity={2.2} color="#1a1410" /> : <></>}
+      <primitive object={clean} />
       <Bloom mipmapBlur intensity={isDark(hour) ? 0.75 : 0.32} luminanceThreshold={0.92} luminanceSmoothing={0.3} radius={0.72} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <Vignette eskil={false} offset={0.24} darkness={0.26} />
