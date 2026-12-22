@@ -42,7 +42,7 @@ export function SunDial() {
         onKeyDown={(e) => { const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 0.5 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -0.5 : 0; if (d) { e.preventDefault(); set({ hour: Math.min(Math.max(hour + d, A), Z) }); } }}
       >
         <div ref={track} className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 rounded-full" style={{ background: "linear-gradient(90deg, #f0b98a 0%, #9cc3d8 16%, #8db9d2 32%, #f2b877 50%, #d98a6d 60%, #42568a 76%, #14233f 100%)" }} />
-        <div className="absolute top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white shadow-[0_2px_10px_rgb(16_38_46/.35)]" style={{ left: `${x}%`, background: dark ? "#2a3c66" : "#e0a43a" }} />
+        <div className="absolute top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white shadow-[0_2px_10px_rgb(35_27_22/.35)]" style={{ left: `${x}%`, background: dark ? "#3a3a2c" : "#d6ae82" }} />
       </div>
       <div className="relative h-11 text-[15px] font-medium">
         {presets.map(([n, h]) => <button key={n} className="absolute top-0 min-h-11 -translate-x-1/2 px-2" style={{ left: `${between(h, 0)}%` }} onClick={() => glide(h)}>{n}</button>)}

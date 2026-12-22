@@ -18,7 +18,7 @@ export function Location() {
             return (
               <li key={d.id}>
                 <button className="flex min-h-[60px] w-full items-center justify-between gap-3 py-2 font-medium" aria-pressed={on} onClick={() => set({ dest: on ? null : d.id })}>
-                  <span className="flex items-center gap-3"><i className="h-8 w-1.5 shrink-0 rounded-full transition-colors" style={{ background: on ? "#e0a43a" : "var(--press)" }} />{d.name}</span>
+                  <span className="flex items-center gap-3"><i className="h-8 w-1.5 shrink-0 rounded-full transition-colors" style={{ background: on ? "#d6ae82" : "var(--press)" }} />{d.name}</span>
                   <span className="whitespace-nowrap text-right"><b className="font-semibold">{Math.max(1, Math.round(r.min))} min</b><span className="block text-[0.85em] text-soft">{r.km} km</span></span>
                 </button>
               </li>

@@ -7,7 +7,7 @@ import { bounds, centre, outline, put, turnHeading, walls } from "@/lib/geometry
 
 export const feet = (m: number) => { const t = Math.round((m - 0.12) * 39.37), f = Math.floor(t / 12); return `${f}'${t % 12}"`; };
 const d = (pts: Pt[], close = true) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)} ${(-y).toFixed(2)}`).join("") + (close ? "Z" : "");
-const TONE = { living: "#f0e7d8", dining: "#f0e7d8", kitchen: "#e6e4dd", master: "#ebe2d6", bedroom: "#ebe2d6", bath: "#dbe4e4", hall: "#f4eee2", utility: "#e3e2dc" };
+const TONE = { living: "#f0e7d8", dining: "#f0e7d8", kitchen: "#e6e4dd", master: "#ebe2d6", bedroom: "#ebe2d6", bath: "#ece3dc", hall: "#f4eee2", utility: "#e3e2dc" };
 
 /** arc of what you can see from a point; heading in compass degrees */
 export const cone = (at: Pt, heading: number, r: number, spread = 34) => {
@@ -48,15 +48,15 @@ export function PlanSvg({ home, view, heading, active, onRoom, onView, detail = 
         <path key={r.id} d={path} fill={active === r.id ? "#f3cb80" : TONE[r.kind]} onClick={onRoom && r.name ? (e) => { e.stopPropagation(); onRoom(r.id); } : undefined} style={{ cursor: onRoom && r.name ? "pointer" : undefined }} />
       ))}
       {s.items.map((i) => <rect key={i.key} transform={i.t} x={i.x} y={i.y} width={i.w} height={i.h} rx={0.05} fill={i.rug ? "#e6dbc8" : i.c} fillOpacity={i.rug ? 0.6 : 0.5} stroke={i.rug ? "none" : "#5e5344"} strokeOpacity="0.55" strokeWidth={0.025 * T} pointerEvents="none" />)}
-      <path d={s.glass} fill="none" stroke="#10262e" strokeWidth={0.3} /><path d={s.glass} fill="none" stroke="#bfe0ea" strokeWidth={0.16} />
-      {s.walls.map((w, i) => <line key={i} x1={w.a[0]} y1={-w.a[1]} x2={w.b[0]} y2={-w.b[1]} stroke="#10262e" strokeWidth={w.outer ? 0.3 : 0.17} strokeLinecap="square" />)}
-      {s.doors.map((q, i) => <path key={i} d={q.p} fill="none" stroke={q.entry ? "#b87a12" : "#5b6a70"} strokeWidth={q.entry ? 0.1 : 0.05} />)}
-      {view !== undefined && s.views[view] && <path d={cone(s.views[view].at, heading ?? s.views[view].heading, 3.4 * T)} fill="#e0a43a" fillOpacity="0.55" pointerEvents="none" />}
+      <path d={s.glass} fill="none" stroke="#231b16" strokeWidth={0.3} /><path d={s.glass} fill="none" stroke="#bfe0ea" strokeWidth={0.16} />
+      {s.walls.map((w, i) => <line key={i} x1={w.a[0]} y1={-w.a[1]} x2={w.b[0]} y2={-w.b[1]} stroke="#231b16" strokeWidth={w.outer ? 0.3 : 0.17} strokeLinecap="square" />)}
+      {s.doors.map((q, i) => <path key={i} d={q.p} fill="none" stroke={q.entry ? "#9a6a3a" : "#6f625a"} strokeWidth={q.entry ? 0.1 : 0.05} />)}
+      {view !== undefined && s.views[view] && <path d={cone(s.views[view].at, heading ?? s.views[view].heading, 3.4 * T)} fill="#d6ae82" fillOpacity="0.55" pointerEvents="none" />}
       {view !== undefined && s.views.map((v, i) => (
         <g key={i} onClick={onView ? (e) => { e.stopPropagation(); onView(i); } : undefined} style={{ cursor: onView ? "pointer" : undefined }}>
           <circle cx={v.at[0]} cy={-v.at[1]} r={1.1 * T} fill="transparent" />
-          <circle cx={v.at[0]} cy={-v.at[1]} r={0.48 * T} fill={i === view ? "#e0a43a" : "#10262e"} />
-          <text x={v.at[0]} y={-v.at[1] + 0.2 * T} textAnchor="middle" fontSize={0.58 * T} fontWeight="640" fill={i === view ? "#10262e" : "#fff"}>{i + 1}</text>
+          <circle cx={v.at[0]} cy={-v.at[1]} r={0.48 * T} fill={i === view ? "#d6ae82" : "#231b16"} />
+          <text x={v.at[0]} y={-v.at[1] + 0.2 * T} textAnchor="middle" fontSize={0.58 * T} fontWeight="640" fill={i === view ? "#231b16" : "#fff"}>{i + 1}</text>
         </g>
       ))}
       {detail && s.rooms.filter(({ r, w }) => r.name && w * T > (r.kind === "utility" ? 3 : 1.9)).map(({ r, c: mid, w, h }) => {
@@ -65,7 +65,7 @@ export function PlanSvg({ home, view, heading, active, onRoom, onView, detail = 
         const half = Math.max(...words.map((t) => t.length)) * fs * 0.29, c = [...mid];
         if (view !== undefined) s.views.forEach((v) => { const dx = mid[0] - v.at[0], room = half + 0.62 * T; if (Math.abs(mid[1] - v.at[1]) < 0.95 * T && Math.abs(dx) < room) c[0] = v.at[0] + Math.sign(dx || 1) * room; });
         return (
-          <g key={r.id} pointerEvents="none" fill="#10262e" textAnchor="middle" stroke="#f4eee2" strokeWidth={fs * 0.28} strokeOpacity="0.85" paintOrder="stroke" strokeLinejoin="round">
+          <g key={r.id} pointerEvents="none" fill="#231b16" textAnchor="middle" stroke="#f4eee2" strokeWidth={fs * 0.28} strokeOpacity="0.85" paintOrder="stroke" strokeLinejoin="round">
             {words.map((t, i) => <text key={i} x={c[0]} y={-c[1] + i * fs * 1.05} fontSize={fs} fontWeight="600">{t}</text>)}
             {r.kind !== "bath" && r.kind !== "hall" && <text x={c[0]} y={-c[1] + words.length * fs * 1.1} fontSize={fs * 0.8} fontWeight="480">{feet(w)} × {feet(h)}</text>}
           </g>
@@ -83,20 +83,20 @@ export function KeyPlan({ homes, chosen, onPick, className = "", labels = false,
       <rect x="-35" y="-22.5" width="70" height="45" rx={SLAB[0][1] - SLAB[1][1]} fill="var(--raise)" />
       {homes.map((h) => {
         const on = h.id === chosen, p = plans[h.plan], c = put(p.id === "corner" ? [27, 11.4] : [(p.box[0] + p.box[2]) / 2, 16.6], h.place);
-        const fill = on ? "#e0a43a" : h.status === "available" ? "#4fae94" : h.status === "hold" ? "#d8c08c" : "#a9b1b3";
+        const fill = on ? "#d6ae82" : h.status === "available" ? "#7d8a55" : h.status === "hold" ? "#d8c08c" : "#b9aea6";
         return (
           <g key={h.id} onClick={onPick ? () => onPick(h) : undefined} style={{ cursor: onPick ? "pointer" : undefined }}>
             <path d={d(outline(p).map((q) => put(q, h.place)))} fill={fill} fillOpacity={on ? 1 : 0.62} stroke="var(--panel)" strokeWidth="0.7" />
-            {labels && <text x={c[0]} y={-c[1] + 1.1} textAnchor="middle" fontSize="3.1" fontWeight="620" fill="#10262e" pointerEvents="none">{h.id}</text>}
+            {labels && <text x={c[0]} y={-c[1] + 1.1} textAnchor="middle" fontSize="3.1" fontWeight="620" fill="#231b16" pointerEvents="none">{h.id}</text>}
           </g>
         );
       })}
       <rect x="-17" y="-11" width="34" height="22" rx="3" fill="var(--panel)" /><text x="0" y="1.2" textAnchor="middle" fontSize="3" fill="var(--soft)">Lifts</text>
-      {at && heading !== undefined && <><path d={cone(at, heading, 12)} fill="#e0a43a" fillOpacity="0.8" /><circle cx={at[0]} cy={-at[1]} r="1.5" fill="var(--fg)" /></>}
+      {at && heading !== undefined && <><path d={cone(at, heading, 12)} fill="#d6ae82" fillOpacity="0.8" /><circle cx={at[0]} cy={-at[1]} r="1.5" fill="var(--fg)" /></>}
     </svg>
   );
 }
 export const Compass = ({ heading = 0, size = 56 }: { heading?: number; size?: number }) => (
   <svg width={size} height={size} viewBox="-28 -28 56 56" role="img" aria-label="Compass"><circle r="26" fill="var(--panel)" stroke="var(--line)" strokeWidth="1.5" />
-    <g transform={`rotate(${-heading})`}><path d="M0 -14L5 3L0 0L-5 3Z" fill="#e0a43a" /><path d="M0 14L5 -1L0 2L-5 -1Z" fill="var(--soft)" fillOpacity="0.5" /><text y="-16.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--fg)">N</text></g></svg>
+    <g transform={`rotate(${-heading})`}><path d="M0 -14L5 3L0 0L-5 3Z" fill="#d6ae82" /><path d="M0 14L5 -1L0 2L-5 -1Z" fill="var(--soft)" fillOpacity="0.5" /><text y="-16.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--fg)">N</text></g></svg>
 );

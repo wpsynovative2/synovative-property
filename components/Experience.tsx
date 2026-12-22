@@ -19,6 +19,7 @@ import { Location } from "./screens/Location";
 import { Gallery } from "./screens/Gallery";
 import { ProjectInfo } from "./screens/ProjectInfo";
 import { Shortlist } from "./screens/Shortlist";
+import { Brochure } from "./screens/Brochure";
 
 const World = dynamic(() => import("./world/World").then((m) => m.World), { ssr: false });
 /** if the street map cannot be fetched, the view from the air takes its place and the rest of the app carries on */
@@ -46,7 +47,7 @@ export function Experience() {
   if (onMap && !mapped) setMapped(true);
   // have the map at hand before anyone asks for it
   useEffect(() => { if (!started) return; const t = setTimeout(() => { void getMap(); void fetch(mapFile).catch(() => {}); }, 9000); return () => clearTimeout(t); }, [started]);
-  const mode = useApp((s) => s.mode), covered = (onMap && mapReady) || route.section === "views" || route.section === "gallery" || (route.section === "amenities" && !!route.item) || (route.section === "residences" && !!route.floor && mode === "view");
+  const mode = useApp((s) => s.mode), covered = (onMap && mapReady) || route.section === "views" || route.section === "gallery" || route.section === "brochure" || (route.section === "amenities" && !!route.item) || (route.section === "residences" && !!route.floor && mode === "view");
   useEffect(() => { const t = setTimeout(() => set({ full: started && covered }), covered ? 1600 : 0); return () => clearTimeout(t); }, [covered, started, set]);
   useEffect(() => { if (route.section !== "residences" || !route.floor) set({ mode: "inside", compare: null, room: null, hoverHome: null }); if (route.section !== "location") set({ dest: null }); if (route.section !== "home") set({ tour: false }); }, [route.section, route.floor, set]);
 
@@ -69,6 +70,7 @@ export function Experience() {
           {route.section === "views" && <Views />}
           {route.section === "location" && <Location />}
           {route.section === "gallery" && <Gallery />}
+          {route.section === "brochure" && <Brochure />}
           {route.section === "project" && <ProjectInfo />}
           {route.section === "shortlist" && <Shortlist />}
           <Chrome />

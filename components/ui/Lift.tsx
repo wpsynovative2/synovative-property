@@ -115,7 +115,7 @@ export function Lift({ counts, value, second = null, zoom = true, steps = true, 
         {about && (
           <>
             <i className="pointer-events-none absolute right-[calc(100%+13px)] z-10 h-4 w-4 translate-y-1/2 rotate-45 rounded-[3px] bg-[var(--sheet)]" style={{ bottom: tip }} />
-            <div className="pointer-events-none absolute right-[calc(100%+20px)] translate-y-1/2" style={{ bottom: clamp(tip, 130, Math.max(H - 130, 130)) }}><div className="panel sheet shadow-[0_12px_40px_rgb(8_19_36/.28)]">{about}</div></div>
+            <div className="pointer-events-none absolute right-[calc(100%+20px)] translate-y-1/2" style={{ bottom: clamp(tip, 130, Math.max(H - 130, 130)) }}><div className="panel sheet shadow-[0_12px_40px_rgb(35_27_22/.28)]">{about}</div></div>
           </>
         )}
       </div>

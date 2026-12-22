@@ -1,5 +1,5 @@
 /* Keeps the presentation working when the sales gallery's Wi-Fi does not. */
-const KEEP = "synovative-5";
+const KEEP = "synovative-6";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {

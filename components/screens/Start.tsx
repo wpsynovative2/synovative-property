@@ -10,7 +10,7 @@ export function Start({ onBegin }: { onBegin: () => void }) {
       <Mark size={84} />
       <span className="block portrait:mt-auto portrait:mb-9">
         <span className="hero block max-w-[9ch]">{project.name}</span>
-        <span className="mt-6 block text-[clamp(18px,1.5vw,28px)]">{project.place}</span>
+        <span className="script mt-5 block text-[clamp(30px,2.6vw,48px)]">{project.place}</span>
       </span>
       <span className="btn btn-main self-start !min-h-16 !px-9 text-[clamp(18px,1.3vw,24px)]" aria-live="polite">{ready ? "Tap to begin" : "Building the city"}</span>
       <span className="finish-note" data-on>{project.imageNote}</span>

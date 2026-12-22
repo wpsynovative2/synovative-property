@@ -13,26 +13,37 @@ Every file in `public/assets`, where it came from and what it cost. Generated pi
 
 ## Logo
 
-Two towers side by side, deep teal and brass, whose gap draws an S. Made on 2026-12-22 with Magnific (Recraft v4 Pro Vector, 375 credits each):
+Two towers side by side, espresso and caramel, whose gap draws an S. Made on 2026-12-22 with Magnific (Recraft v4 Pro Vector, 375 credits each):
 
 - [Two towers forming an S](https://www.magnific.com/app/creation/4RLplnR9Aa), the one in use
 - [Tower with a sun arc](https://www.magnific.com/app/creation/vQDgpDGa47), not used: it read as a dome
 - [Tower badge with a sun](https://www.magnific.com/app/creation/YM9f6XFWeC), not used
 
-Only the two tower shapes were kept from the vector. The name is set as outlines in Plus Jakarta Sans (Synovative bold, Property medium) by `tools/make-logo.py`.
+Only the two tower shapes were kept from the vector. The name is set as outlines by `tools/make-logo.py`: Synovative in Playfair Display, Property in Lato. It was first made in teal and brass with Plus Jakarta Sans and recoloured on 2026-12-22 for the warm theme.
 
 | File | Use |
 | --- | --- |
 | `public/assets/logo/mark.svg`, `mark-white.svg` | The symbol alone, for light and dark backgrounds |
 | `public/assets/logo/logo.svg`, `logo-white.svg` | Symbol and name |
-| `public/assets/logo/icon.svg`, `app/icon.svg` | App icon: the symbol on a white rounded square |
+| `public/assets/logo/icon.svg`, `app/icon.svg` | App icon: the symbol on a cream rounded square |
 | `app/apple-icon.png`, `app/favicon.ico`, `public/icon-192.png`, `public/icon-512.png` | The same icon as pictures |
 
 In the app it appears in the header (white at night), on the start screen and on the Project screen. It is a demonstration logo and has not been checked against registered trademarks. The earlier logo from the rejected redesign is still in `redesign-copy-2026-12-21.zip` next to the project folder.
 
 ## Font
 
-Plus Jakarta Sans for all text, free for commercial use under the SIL Open Font License. It is served from the app itself and set in `app/layout.tsx`.
+Playfair Display for headings, Lato for text and Allura for two short script lines (the place name on the start and Project screens). All three are free for commercial use under the SIL Open Font License, served from the app itself and set in `app/layout.tsx`. They and the colours (cream, espresso, olive, caramel) follow the look of a reference picture the user supplied on 2026-12-22; nothing else was taken from it.
+
+## Brochure
+
+The Brochure screen is a 16-page book built from the app's own content (`components/brochure/Pages.tsx`, text in `data/brochure.ts`). No new pictures were generated for it.
+
+| Files | Made from |
+| --- | --- |
+| `public/assets/brochure/*.webp` (21 photos) | 1280 px wide copies of `public/assets/images/*.webp`, made by `tools/make-brochure-images.mjs` |
+| `public/assets/brochure/view-sunset.webp` | A band around the horizon of `public/assets/pano/sunset.webp`, by the same script |
+
+The page turn uses [page-flip](https://github.com/Nodlik/StPageFlip) 2.0.7, MIT licence, installed from npm. The page sound is made in the browser (`lib/paper.ts`), so there is no sound file. The way the book behaves follows a flipbook link the user sent on 2026-12-22 (heyzine.com); none of that book's text, pictures or code is used.
 
 ## Generated with Magnific
 

@@ -6,14 +6,14 @@ import { useApp } from "@/lib/store";
 import { Icon, Logo } from "./Icon";
 import { SunButton, SunDial } from "./SunDial";
 
-const items: [Section, string][] = [["residences", "Residences"], ["amenities", "Amenities"], ["views", "Views"], ["location", "Location"], ["gallery", "Gallery"], ["project", "Project"]];
+const items: [Section, string][] = [["residences", "Residences"], ["amenities", "Amenities"], ["views", "Views"], ["location", "Location"], ["gallery", "Gallery"], ["brochure", "Brochure"], ["project", "Project"]];
 const full = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.().catch(() => {}); };
 
 export function Chrome() {
   const route = useRoute(), saved = useApp((s) => s.shortlist.length), dark = useApp((s) => isDark(s.hour));
   const deep = route.section === "residences" && !!route.floor;
   const photo = route.section === "gallery" || (route.section === "amenities" && !!route.item);
-  const sheet = route.section === "project" || route.section === "shortlist";
+  const sheet = route.section === "project" || route.section === "shortlist" || route.section === "brochure";
   if (deep) return null;
   return (
     <>

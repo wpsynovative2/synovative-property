@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Allura, Lato, Playfair_Display } from "next/font/google";
 import { project } from "@/data/project";
 import "./globals.css";
 
-/** one family for the whole app; weights are set in globals.css */
-const text = Plus_Jakarta_Sans({ variable: "--font-text", subsets: ["latin"] });
+/** headings in a high-contrast serif, text in a calm sans, and a script for a few short lines; weights are set in globals.css */
+const text = Lato({ variable: "--font-text", subsets: ["latin"], weight: ["400", "700"] });
+const display = Playfair_Display({ variable: "--font-display", subsets: ["latin"] });
+const script = Allura({ variable: "--font-script", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: project.name,
@@ -12,11 +14,11 @@ export const metadata: Metadata = {
   applicationName: project.name,
   appleWebApp: { capable: true, title: project.name, statusBarStyle: "black-translucent" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, maximumScale: 1, viewportFit: "cover", themeColor: "#10262e" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, maximumScale: 1, viewportFit: "cover", themeColor: "#231b16" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={text.variable}>
+    <html lang="en" className={`${text.variable} ${display.variable} ${script.variable}`}>
       <body>{children}</body>
     </html>
   );

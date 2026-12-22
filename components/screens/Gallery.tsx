@@ -30,7 +30,7 @@ export function Gallery() {
             <img key={s.id} src={s.src} alt={`${s.name}, artist's impression`} className="fade absolute inset-0 h-full w-full object-cover" draggable={false} />
           </>
         )}
-        <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(0deg, rgb(16 38 46 / .94) 0%, rgb(16 38 46 / .66) 28%, rgb(16 38 46 / .22) 46%, rgb(16 38 46 / 0) 60%, rgb(16 38 46 / .25) 100%)" }} />
+        <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(0deg, rgb(35 27 22 / .94) 0%, rgb(35 27 22 / .66) 28%, rgb(35 27 22 / .22) 46%, rgb(35 27 22 / 0) 60%, rgb(35 27 22 / .25) 100%)" }} />
       </div>
       <div className="pointer-events-none absolute bottom-[calc(var(--gap)*2+var(--bar))] left-[var(--gap)] right-[var(--gap)] [&_button]:pointer-events-auto">
         <div className="mb-5 flex items-end justify-between gap-6">
@@ -42,7 +42,7 @@ export function Gallery() {
         </div>
         <div ref={strip} className="pointer-events-auto flex gap-2.5 overflow-x-auto [scrollbar-width:none]">
           {list.map((x, k) => (
-            <button key={x.id} onClick={() => setI(k)} aria-label={x.name} aria-current={k === i} className="h-[74px] w-[128px] flex-none overflow-hidden rounded-xl border-[3px] transition-opacity" style={{ opacity: k === i ? 1 : 0.62, borderColor: k === i ? "#e0a43a" : "transparent" }}>
+            <button key={x.id} onClick={() => setI(k)} aria-label={x.name} aria-current={k === i} className="h-[74px] w-[128px] flex-none overflow-hidden rounded-xl border-[3px] transition-opacity" style={{ opacity: k === i ? 1 : 0.62, borderColor: k === i ? "#d6ae82" : "transparent" }}>
               <img src={x.thumb} alt="" className="h-full w-full rounded-lg object-cover" draggable={false} />
             </button>
           ))}
@@ -50,7 +50,7 @@ export function Gallery() {
       </div>
       <div className="absolute bottom-[var(--gap)] right-[var(--gap)] flex gap-1.5 rounded-[22px] bg-ink/80 p-2 max-xl:bottom-auto max-xl:top-[calc(var(--gap)+76px)]">
         {groups.map((g) => (
-          <button key={g} className="min-h-[60px] rounded-[14px] px-5 font-semibold max-md:px-3" style={{ background: g === group ? "#fff" : "transparent", color: g === group ? "#10262e" : "#fff" }} aria-pressed={g === group} onClick={() => { setGroup(g); setI(0); }}>{g}</button>
+          <button key={g} className="min-h-[60px] rounded-[14px] px-5 font-semibold max-md:px-3" style={{ background: g === group ? "#fff" : "transparent", color: g === group ? "#231b16" : "#fff" }} aria-pressed={g === group} onClick={() => { setGroup(g); setI(0); }}>{g}</button>
         ))}
       </div>
     </section>

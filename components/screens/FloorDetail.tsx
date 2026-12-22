@@ -123,7 +123,7 @@ export function FloorDetail({ floor, homeId }: { floor: number; homeId?: string 
       </header>
 
       <div className={`!pointer-events-none absolute bottom-[calc(var(--gap)+var(--sb))] left-[var(--gap)] ${right} flex flex-wrap items-end justify-between gap-4 [&>*]:pointer-events-auto`}>
-        {mode === "inside" && <p className="!pointer-events-none absolute bottom-full left-1 pb-2 text-[13px] text-white/90 [text-shadow:0_1px_8px_rgb(8_19_36/.8)]">{project.imageNote}</p>}
+        {mode === "inside" && <p className="!pointer-events-none absolute bottom-full left-1 pb-2 text-[13px] text-white/90 [text-shadow:0_1px_8px_rgb(35_27_22/.8)]">{project.imageNote}</p>}
         <div className="panel flex gap-1.5 p-2" role="tablist" aria-label="What to show">
           {MODES.map(([m, n]) => (
             <button key={m} role="tab" className="choice whitespace-nowrap !min-h-14 !px-4 max-md:!px-3 max-sm:!px-2.5 max-sm:text-[14.5px] 2xl:!px-6" aria-selected={mode === m} onClick={() => set({ mode: m, room: null, compare: m === "view" ? compare : null })}>{n}</button>
@@ -198,7 +198,7 @@ export function FloorDetail({ floor, homeId }: { floor: number; homeId?: string 
 function StatusMark({ s }: { s: Home["status"] }) {
   return (
     <span className="flex items-center gap-2 whitespace-nowrap text-[0.92em] font-semibold">
-      <i className="h-2.5 w-2.5 rounded-full" style={{ background: s === "available" ? "#3f9f86" : s === "hold" ? "#e0a43a" : "#98a3a7" }} />
+      <i className="h-2.5 w-2.5 rounded-full" style={{ background: s === "available" ? "#737f4c" : s === "hold" ? "#d6ae82" : "#a89a90" }} />
       {statusText[s]}
     </span>
   );
@@ -229,7 +229,7 @@ function HomeFacts({ home, saved, onSave, homes: list, onPick, active, onRoom }:
           {plan.rooms.filter((r) => r.name).map((r) => {
             const b = bounds(r.poly);
             return (
-              <tr key={r.id} className="border-b border-line" style={active === r.id ? { background: "rgb(224 164 58 / .28)" } : undefined}>
+              <tr key={r.id} className="border-b border-line" style={active === r.id ? { background: "rgb(214 174 130 / .38)" } : undefined}>
                 <td className="py-1">
                   {r.image
                     ? <button className="min-h-10 font-medium underline decoration-brass decoration-2 underline-offset-4" onClick={() => onRoom(r.id)}>{r.name}</button>
