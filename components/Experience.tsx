@@ -76,6 +76,7 @@ export function Experience() {
           <Chrome />
         </>
       )}
+      <a className="maker" href="https://synovative.in/contact" target="_blank" rel="noopener" aria-label="Built by Synovative: contact us (opens in a new tab)">Built by <b>SYNOVATIVE</b></a>
     </div>
   );
 }

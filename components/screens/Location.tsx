@@ -30,7 +30,7 @@ export function Location() {
           {(["map", "aerial"] as const).map((v) => <button key={v} className="swap" aria-pressed={v === view} onClick={() => set({ mapView: v })}>{v === "map" ? "Street map" : "From the air"}</button>)}
         </div>
       </aside>
-      <p className="absolute bottom-3 right-4 z-10 portrait:bottom-auto portrait:right-[var(--gap)] portrait:top-[calc(var(--gap)+62px)] md:portrait:top-[calc(var(--gap)+112px)] rounded-lg bg-panel px-3 py-1 text-[13px]"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{attribution}</a></p>
+      <p className="absolute bottom-8 right-4 z-10 portrait:bottom-auto portrait:right-[var(--gap)] portrait:top-[calc(var(--gap)+62px)] md:portrait:top-[calc(var(--gap)+112px)] rounded-lg bg-panel px-3 py-1 text-[13px]"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{attribution}</a></p>
     </>
   );
 }

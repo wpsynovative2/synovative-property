@@ -168,6 +168,10 @@
     }
     [data-glass] .btn-main { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 30px rgb(35 27 22 / 0.3); }
   }
+  /* the maker's mark, small in the bottom-right corner of every screen */
+  .maker { position: fixed; z-index: 60; right: calc(8px + env(safe-area-inset-right)); bottom: calc(4px + env(safe-area-inset-bottom)); padding: 1px 8px; border-radius: 999px; font-size: 10.5px; line-height: 16px; letter-spacing: 0.04em; color: rgb(251 245 240 / 0.88); background: rgb(35 27 22 / 0.34); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgb(0 0 0 / 0.3); opacity: 0.8; transition: opacity 0.2s, background-color 0.2s; }
+  .maker b { font-weight: 700; letter-spacing: 0.08em; }
+  .maker:hover, .maker:focus-visible { opacity: 1; background: rgb(35 27 22 / 0.6); }
   .citymap-tools { position: absolute; right: var(--gap); bottom: calc(var(--gap) + 20px); display: grid; gap: 10px; }
   @media (orientation: portrait) { .citymap-tools { bottom: calc(36dvh + var(--gap) * 2.7 + var(--bar)); } }
   /* fingers do the zooming on a phone */
