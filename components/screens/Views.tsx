@@ -41,7 +41,7 @@ export function Views() {
       </div>
       <div className="pointer-events-none absolute bottom-[var(--gap)] right-[var(--gap)] top-[calc(var(--gap)+146px)] flex items-end gap-4 max-sm:top-[272px] portrait:bottom-[calc(var(--gap)*2+var(--bar))] [&>*]:pointer-events-auto">
         <div className="flex flex-col items-end gap-3">
-          <Compass heading={look} size={76} />
+          <div className="glass-disc rounded-full"><Compass heading={look} size={76} /></div>
           <div className="panel flex gap-1.5 p-2 max-md:hidden">
             {WAYS.map(([n, h]) => <button key={n} className="choice" aria-pressed={compass(look) === n} onClick={() => setAim({ h, n: aim.n + 1 })}>{n}</button>)}
           </div>

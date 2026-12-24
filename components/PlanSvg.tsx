@@ -113,6 +113,6 @@ export function KeyPlan({ homes, chosen, onPick, className = "", labels = false,
   );
 }
 export const Compass = ({ heading = 0, size = 56 }: { heading?: number; size?: number }) => (
-  <svg width={size} height={size} viewBox="-28 -28 56 56" role="img" aria-label="Compass"><circle r="26" fill="var(--panel)" stroke="var(--line)" strokeWidth="1.5" />
+  <svg width={size} height={size} viewBox="-28 -28 56 56" role="img" aria-label="Compass"><circle r="26" fill="var(--disc, var(--panel))" stroke="var(--line)" strokeWidth="1.5" />
     <g transform={`rotate(${-heading})`}><path d="M0 -14L5 3L0 0L-5 3Z" fill="#d6ae82" /><path d="M0 14L5 -1L0 2L-5 -1Z" fill="var(--soft)" fillOpacity="0.5" /><text y="-16.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--fg)">N</text></g></svg>
 );

@@ -58,7 +58,7 @@ export function Experience() {
     gsap.to(o, { h: 17.75, duration: 5.2, ease: "sine.inOut", onUpdate: () => set({ hour: o.h }) });
   };
   return (
-    <div className="app" data-dark={dark} data-map={onMap || undefined}>
+    <div className="app" data-dark={dark} data-map={onMap || undefined} data-glass={(started && route.section === "views") || undefined}>
       <World />
       <Finish />
       {mapped && <CityMap shown={onMap} />}
